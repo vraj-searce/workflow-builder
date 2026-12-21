@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "RENDER_API_URL/api/$1" },
+    { "source": "/api/(.*)", "destination": "https://workflow-builder-api-3obx.onrender.com/api/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
