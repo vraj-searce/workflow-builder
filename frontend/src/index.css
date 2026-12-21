@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/*
+ * searce flow: the drawing set.
+ * Searce brand palette (PRODUCT.md, Brand Commitments): Searce Blue, black, white and greys;
+ * secondary blues only as grounds (sheet, grid). Poppins lowercase for titles, Google Sans Flex for UI.
+ */
+@theme {
+  --font-sans: "Google Sans Flex", "Google Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Poppins", "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-black: #000000;
+  --color-ink: #232324;          /* Searce Grey: primary text, drafting ink */
+  --color-ink-2: #55565a;        /* secondary text (7:1 on white) */
+  --color-ink-3: #6e6e73;        /* meta text (5:1 on white) */
+  --color-mute: #999999;         /* Searce Light Grey: rules, icons, never body text */
+  --color-rule: #e6e6e6;         /* Searce Lightest Grey: hairlines */
+  --color-rule-strong: #cfcfd4;  /* input borders */
+  --color-paper: #fafafa;
+
+  --color-blue: #0064ff;         /* Searce Blue: actions, selection, the live path */
+  --color-blue-deep: #0051cb;    /* B4: small blue text and hover */
+  --color-navy: #002659;         /* B2: dark blue text on light grounds */
+  --color-sky: #79adff;          /* B7: blue on dark grounds */
+  --color-grid: #c9deff;         /* B9: major construction grid */
+  --color-wash: #e4efff;         /* B10: minor grid, selected fills */
+  --color-sheet: #f2f7ff;        /* B11: the drawing sheet */
+
+  --color-go: #1b7a4b;           /* approved / yes, text */
+  --color-go-soft: #66d89b;
+  --color-stop: #c42b3d;         /* rejected / failed, text */
+  --color-stop-soft: #ea4255;
+  --color-hold: #8a5a00;         /* attention text */
+  --color-hold-soft: #f4b643;
+
+  --radius-sq: 2px;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-white font-sans text-[14px] leading-[1.5] text-ink antialiased;
+  font-optical-sizing: auto;
+  caret-color: var(--color-blue);
+}
+::selection { background: var(--color-grid); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Thin, quiet scrollbars in the palette's greys. */
+* { scrollbar-width: thin; scrollbar-color: var(--color-rule-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--color-rule-strong); border: 3px solid transparent; background-clip: padding-box; border-radius: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- the drawing sheet (React Flow) ---------- */
+.sheet .react-flow__pane { cursor: default; }
+.sheet .react-flow__handle {
+  width: 9px; height: 9px; border-radius: 0; border: 1.5px solid var(--color-ink); background: #fff;
+}
+.sheet .react-flow__handle:hover { background: var(--color-blue); border-color: var(--color-blue); }
+.sheet .react-flow__edge-textbg { fill: var(--color-sheet); }
+.sheet .react-flow__edge.selected .react-flow__edge-path { stroke: var(--color-blue) !important; stroke-width: 2px !important; }
+.sheet .react-flow__connection-path { stroke: var(--color-blue); stroke-width: 1.5px; stroke-dasharray: 5 4; }
+.sheet .react-flow__attribution { display: none; }
+.sheet .react-flow__controls { box-shadow: none; border: 1px solid var(--color-ink); border-radius: 0; }
+.sheet .react-flow__controls-button {
+  width: 30px; height: 30px; border-bottom: 1px solid var(--color-rule); background: #fff; color: var(--color-ink);
+}
+.sheet .react-flow__controls-button:hover { background: var(--color-wash); }
+.sheet .react-flow__controls-button svg { fill: currentColor; max-width: 11px; max-height: 11px; }
+.sheet .react-flow__node { font-family: var(--font-sans); }
+.sheet .react-flow__nodesselection-rect, .sheet .react-flow__selection {
+  background: rgba(0, 100, 255, 0.06); border: 1px dashed var(--color-blue);
+}
+
+/* A run is inked over the drawing: taken edges draw in once, the waiting step's border marches. */
+@keyframes ink-in { from { stroke-dashoffset: var(--len, 2400); } to { stroke-dashoffset: 0; } }
+.sheet .edge-taken .react-flow__edge-path {
+  stroke-dasharray: var(--len, 2400); animation: ink-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes march { to { background-position: 16px 0, -16px 100%, 0 -16px, 100% 16px; } }
+.waiting-border {
+  background:
+    linear-gradient(90deg, var(--color-blue) 50%, transparent 0) repeat-x top / 8px 2px,
+    linear-gradient(90deg, var(--color-blue) 50%, transparent 0) repeat-x bottom / 8px 2px,
+    linear-gradient(0deg, var(--color-blue) 50%, transparent 0) repeat-y left / 2px 8px,
+    linear-gradient(0deg, var(--color-blue) 50%, transparent 0) repeat-y right / 2px 8px;
+  animation: march 900ms linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet .edge-taken .react-flow__edge-path { animation: none; stroke-dasharray: none; }
+  .waiting-border { animation: none; }
+  * { transition-duration: 0ms !important; }
+}

@@ -1,0 +1,21 @@
+databases:
+  - name: workflow-db
+    databaseName: workflow
+    user: workflow
+    plan: free
+
+services:
+  - type: web
+    name: workflow-builder-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: workflow-db
+          property: connectionString
+      - key: PYTHON_VERSION
+        value: 3.12.0

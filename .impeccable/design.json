@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "title": "Design System: searce flow",
+  "extensions": {
+    "colorMeta": {
+      "searce-blue": {
+        "role": "primary",
+        "displayName": "Searce Blue",
+        "tonalRamp": [
+          "#040b1a",
+          "#09224f",
+          "#093a90",
+          "#0254d6",
+          "#2f79fe",
+          "#6ea3ff",
+          "#a9caff",
+          "#e1efff"
+        ]
+      },
+      "blue-deep": {
+        "role": "primary",
+        "displayName": "Deep Blue (B4)",
+        "tonalRamp": [
+          "#050b18",
+          "#0f2448",
+          "#163e83",
+          "#1d5ac3",
+          "#3f7eea",
+          "#77a5f3",
+          "#aecafa",
+          "#e3efff"
+        ]
+      },
+      "navy": {
+        "role": "secondary",
+        "displayName": "Navy (B2)",
+        "tonalRamp": [
+          "#070b12",
+          "#192637",
+          "#2c4363",
+          "#406293",
+          "#6084b7",
+          "#8da7cd",
+          "#bacbe2",
+          "#e8eff9"
+        ]
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Sky (B7)",
+        "tonalRamp": [
+          "#070b13",
+          "#16253c",
+          "#26426d",
+          "#3760a2",
+          "#5782c7",
+          "#86a6d8",
+          "#b7cae9",
+          "#e7effc"
+        ]
+      },
+      "grid": {
+        "role": "secondary",
+        "displayName": "Construction Grid (B9)",
+        "tonalRamp": [
+          "#090b0e",
+          "#20252e",
+          "#384353",
+          "#52627b",
+          "#73839d",
+          "#9aa6b9",
+          "#c2cad6",
+          "#ebeff4"
+        ]
+      },
+      "wash": {
+        "role": "secondary",
+        "displayName": "Wash (B10)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#222529",
+          "#3d424a",
+          "#5a626e",
+          "#7a838f",
+          "#9fa6af",
+          "#c5c9cf",
+          "#edeef1"
+        ]
+      },
+      "sheet": {
+        "role": "secondary",
+        "displayName": "Sheet (B11)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#404246",
+          "#5e6167",
+          "#7f8389",
+          "#a2a5aa",
+          "#c7c9cc",
+          "#eeeef0"
+        ]
+      },
+      "black": {
+        "role": "neutral",
+        "displayName": "Black",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Searce Grey / Ink",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616162",
+          "#828283",
+          "#a5a5a6",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#414244",
+          "#606165",
+          "#818286",
+          "#a4a5a8",
+          "#c8c9cb",
+          "#eeeeef"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Meta Ink",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424244",
+          "#616165",
+          "#828286",
+          "#a5a5a8",
+          "#c9c9cb",
+          "#eeeeef"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Light Grey",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424244",
+          "#616165",
+          "#828286",
+          "#a5a5a8",
+          "#c9c9cb",
+          "#eeeeef"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "go": {
+        "role": "semantic",
+        "displayName": "Go",
+        "tonalRamp": [
+          "#060d08",
+          "#122b1d",
+          "#1d4d32",
+          "#267249",
+          "#4b9469",
+          "#81b393",
+          "#b4d2be",
+          "#e6f2ea"
+        ]
+      },
+      "stop": {
+        "role": "semantic",
+        "displayName": "Stop",
+        "tonalRamp": [
+          "#150606",
+          "#401416",
+          "#732026",
+          "#ab2a37",
+          "#d25157",
+          "#e58686",
+          "#f3b8b6",
+          "#ffe8e6"
+        ]
+      },
+      "hold": {
+        "role": "semantic",
+        "displayName": "Hold",
+        "tonalRamp": [
+          "#0f0a05",
+          "#31220e",
+          "#573c14",
+          "#815817",
+          "#a4793d",
+          "#bf9f76",
+          "#d9c6ae",
+          "#f5ede3"
+        ]
+      },
+      "hold-soft": {
+        "role": "semantic",
+        "displayName": "Hold Soft",
+        "tonalRamp": [
+          "#100a03",
+          "#332101",
+          "#5b3b00",
+          "#875600",
+          "#aa7800",
+          "#c39f62",
+          "#dcc6a3",
+          "#f6eddf"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles in the page header; Poppins lowercase."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Run detail title (24px), dialog titles (22px), editable workflow name (20px); lowercase."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings, workflow names in the list, empty-state titles; lowercase."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Title block title row and palette heading; lowercase."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text; long copy capped at 68-72ch."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Table cells, task metadata, panel copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons (12px, 11px small) and form labels (11px); uppercase, 0.08em."
+      },
+      "label-sm": {
+        "displayName": "Label Small",
+        "purpose": "Table heads, section titles, REV and kind chips; uppercase, 0.1em."
+      },
+      "annotation": {
+        "displayName": "Annotation",
+        "purpose": "Drawing annotations: node type and branch labels, palette group heads; title-block keys at 9.5px."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Expressions, JSON views, code-like inputs."
+      }
+    },
+    "shadows": [
+      {
+        "name": "title-block-float",
+        "value": "0 14px 30px -22px rgba(0,22,48,0.55)",
+        "purpose": "The title block resting on the sheet."
+      },
+      {
+        "name": "menu-float",
+        "value": "0 12px 32px -12px rgba(0,0,0,0.35)",
+        "purpose": "The user switcher menu."
+      },
+      {
+        "name": "dialog-float",
+        "value": "0 30px 70px -30px rgba(0,22,48,0.6)",
+        "purpose": "Modal dialogs, over a rgba(0,22,48,0.45) scrim with 2px backdrop blur."
+      },
+      {
+        "name": "path-highlight",
+        "value": "0 10px 28px -14px rgba(0,100,255,0.65)",
+        "purpose": "A hovered step in a run while all others dim to 25%."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ink-in",
+        "value": "700ms cubic-bezier(0.16, 1, 0.3, 1) stroke-dashoffset",
+        "purpose": "A taken edge draws itself once when a run is inked over the drawing."
+      },
+      {
+        "name": "march",
+        "value": "900ms linear infinite, 8px dash period, 2px thick",
+        "purpose": "The waiting/running step's dashed blue border."
+      },
+      {
+        "name": "state-color",
+        "value": "150ms",
+        "purpose": "Colour and border transitions on buttons, inputs, rail items, rows."
+      },
+      {
+        "name": "node-state",
+        "value": "200ms opacity, box-shadow",
+        "purpose": "Node dimming and path highlight; fold chevrons rotate at 200ms."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Ink-in removed (edges render complete), march stops (border stays dashed), all transitions 0ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "title-block-open",
+        "value": "1000px viewport height"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one blue action per view (Save revision, Run, Approve).",
+      "html": "<button class=\"ds-btn-primary\">Save revision 4</button>",
+      "css": ":host{--color-blue:#0064ff;--color-blue-deep:#0051cb;--color-ink:#232324;--color-ink-2:#55565a;--color-ink-3:#6e6e73;--color-mute:#999999;--color-rule:#e6e6e6;--color-rule-strong:#cfcfd4;--color-paper:#fafafa;--color-grid:#c9deff;--color-wash:#e4efff;--color-sheet:#f2f7ff;--color-go:#1b7a4b;--color-stop:#c42b3d;}.ds-btn-primary{font-family:'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;border-radius:2px;border:1px solid transparent;cursor:pointer;transition:background-color 150ms,border-color 150ms,color 150ms;background:var(--color-blue);border-color:var(--color-blue);color:#fff;}.ds-btn-primary:hover{background:var(--color-blue-deep);border-color:var(--color-blue-deep);}.ds-btn-primary:focus-visible{outline:2px solid var(--color-blue,#0064ff);outline-offset:2px;}.ds-btn-primary:disabled{background:var(--color-grid);border-color:var(--color-grid);cursor:not-allowed;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Default action: white with an ink rule (Validate, Edit).",
+      "html": "<button class=\"ds-btn-secondary\">Validate</button>",
+      "css": ":host{--color-blue:#0064ff;--color-blue-deep:#0051cb;--color-ink:#232324;--color-ink-2:#55565a;--color-ink-3:#6e6e73;--color-mute:#999999;--color-rule:#e6e6e6;--color-rule-strong:#cfcfd4;--color-paper:#fafafa;--color-grid:#c9deff;--color-wash:#e4efff;--color-sheet:#f2f7ff;--color-go:#1b7a4b;--color-stop:#c42b3d;}.ds-btn-secondary{font-family:'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;border-radius:2px;border:1px solid transparent;cursor:pointer;transition:background-color 150ms,border-color 150ms,color 150ms;background:#fff;border-color:var(--color-ink);color:var(--color-ink);}.ds-btn-secondary:hover{background:var(--color-sheet);}.ds-btn-secondary:focus-visible{outline:2px solid var(--color-blue,#0064ff);outline-offset:2px;}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive or negative action (Cancel run, Reject).",
+      "html": "<button class=\"ds-btn-danger\">Cancel run</button>",
+      "css": ":host{--color-blue:#0064ff;--color-blue-deep:#0051cb;--color-ink:#232324;--color-ink-2:#55565a;--color-ink-3:#6e6e73;--color-mute:#999999;--color-rule:#e6e6e6;--color-rule-strong:#cfcfd4;--color-paper:#fafafa;--color-grid:#c9deff;--color-wash:#e4efff;--color-sheet:#f2f7ff;--color-go:#1b7a4b;--color-stop:#c42b3d;}.ds-btn-danger{font-family:'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;border-radius:2px;border:1px solid transparent;cursor:pointer;transition:background-color 150ms,border-color 150ms,color 150ms;background:#fff;border-color:rgba(196,43,61,0.6);color:var(--color-stop);}.ds-btn-danger:hover{border-color:var(--color-stop);background:rgba(196,43,61,0.05);}.ds-btn-danger:focus-visible{outline:2px solid var(--color-blue,#0064ff);outline-offset:2px;}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square field with strong-rule border and a blue focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Revision note</span><input class=\"ds-input\" placeholder=\"What changed in this revision?\"></label>",
+      "css": ":host{--color-blue:#0064ff;--color-blue-deep:#0051cb;--color-ink:#232324;--color-ink-2:#55565a;--color-ink-3:#6e6e73;--color-mute:#999999;--color-rule:#e6e6e6;--color-rule-strong:#cfcfd4;--color-paper:#fafafa;--color-grid:#c9deff;--color-wash:#e4efff;--color-sheet:#f2f7ff;--color-go:#1b7a4b;--color-stop:#c42b3d;}.ds-field{display:block;font-family:'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, sans-serif;width:280px;}.ds-field-label{display:block;margin-bottom:6px;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-ink-2);}.ds-input{width:100%;box-sizing:border-box;font-family:inherit;font-size:14px;color:var(--color-ink);background:#fff;border:1px solid var(--color-rule-strong);border-radius:2px;padding:7px 10px;transition:border-color 150ms;}.ds-input::placeholder{color:rgba(110,110,115,0.7);}.ds-input:hover{border-color:var(--color-ink-3);}.ds-input:focus{outline:none;border-color:var(--color-blue);box-shadow:0 0 0 2px rgba(0,100,255,0.15);}"
+    },
+    {
+      "name": "Brand Rail",
+      "kind": "nav",
+      "refersTo": "rail",
+      "description": "Black 84px rail with the stand-in ring mark and stacked icon-over-label items; active is a blue block.",
+      "html": "<nav class=\"ds-rail\"><div class=\"ds-rail-mark\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 30 30\" aria-hidden=\"true\"><circle cx=\"15\" cy=\"15\" r=\"12\" fill=\"none\" stroke=\"#0064FF\" stroke-width=\"6\"/></svg><span>flow</span></div><a class=\"ds-rail-link is-active\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z\"/><path d=\"m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18\"/><path d=\"m2.3 2.3 7.286 7.286\"/><circle cx=\"11\" cy=\"11\" r=\"2\"/></svg>Flows</a><a class=\"ds-rail-link\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M21 9H3\"/><path d=\"M21 15H3\"/></svg>Runs</a></nav>",
+      "css": ":host{--color-blue:#0064ff;--color-blue-deep:#0051cb;--color-ink:#232324;--color-ink-2:#55565a;--color-ink-3:#6e6e73;--color-mute:#999999;--color-rule:#e6e6e6;--color-rule-strong:#cfcfd4;--color-paper:#fafafa;--color-grid:#c9deff;--color-wash:#e4efff;--color-sheet:#f2f7ff;--color-go:#1b7a4b;--color-stop:#c42b3d;}.ds-rail{width:84px;background:#000;color:#fff;padding:16px 8px 12px;display:flex;flex-direction:column;gap:4px;font-family:'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, sans-serif;box-sizing:border-box;}.ds-rail-mark{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:24px;font-family:Poppins, 'Google Sans Flex', ui-sans-serif, system-ui, sans-serif;font-size:13px;font-weight:500;line-height:1;}.ds-rail-link{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border-radius:2px;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-mute);text-decoration:none;transition:background-color 150ms,color 150ms;}.ds-rail-link:hover{background:rgba(255,255,255,0.08);color:#fff;}.ds-rail-link.is-active{background:var(--color-blue);color:#fff;}.ds-rail-link:focus-visible{outline:2px solid #79adff;outline-offset:2px;}"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": null,
+      "description": "State drawn as line form (solid, dashed, double, struck) with the lowercase status word; colour is the second channel.",
+      "html": "<div class=\"ds-badges\"><span class=\"ds-badge ds-ink\"><svg width=\"18\" height=\"10\" viewBox=\"0 0 18 10\" aria-hidden=\"true\"><line x1=\"1\" y1=\"5\" x2=\"17\" y2=\"5\" stroke=\"currentColor\" stroke-width=\"2.5\"/></svg>completed</span><span class=\"ds-badge ds-blue\"><svg width=\"18\" height=\"10\" viewBox=\"0 0 18 10\" aria-hidden=\"true\"><line x1=\"1\" y1=\"5\" x2=\"17\" y2=\"5\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-dasharray=\"3.5 2.5\"/></svg>waiting</span><span class=\"ds-badge ds-stop\"><svg width=\"18\" height=\"10\" viewBox=\"0 0 18 10\" aria-hidden=\"true\"><line x1=\"1\" y1=\"3\" x2=\"17\" y2=\"3\" stroke=\"currentColor\" stroke-width=\"1.6\"/><line x1=\"1\" y1=\"7\" x2=\"17\" y2=\"7\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg>rejected</span><span class=\"ds-badge ds-mute\"><svg width=\"18\" height=\"10\" viewBox=\"0 0 18 10\" aria-hidden=\"true\"><line x1=\"1\" y1=\"5\" x2=\"17\" y2=\"5\" stroke=\"currentColor\" stroke-width=\"1\"/><line x1=\"6\" y1=\"9\" x2=\"12\" y2=\"1\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg><s>cancelled</s></span></div>",
+      "css": ":host{--color-blue:#0064ff;--color-blue-deep:#0051cb;--color-ink:#232324;--color-ink-2:#55565a;--color-ink-3:#6e6e73;--color-mute:#999999;--color-rule:#e6e6e6;--color-rule-strong:#cfcfd4;--color-paper:#fafafa;--color-grid:#c9deff;--color-wash:#e4efff;--color-sheet:#f2f7ff;--color-go:#1b7a4b;--color-stop:#c42b3d;}.ds-badges{display:flex;gap:20px;font-family:'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, sans-serif;}.ds-badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:500;}.ds-ink{color:var(--color-ink);}.ds-blue{color:var(--color-blue);}.ds-stop{color:var(--color-stop);}.ds-mute{color:var(--color-ink-3);}.ds-mute s{text-decoration-thickness:1px;}"
+    },
+    {
+      "name": "Workflow Node Cell",
+      "kind": "custom",
+      "refersTo": "workflow-node",
+      "description": "A 240px square step cell on the sheet; shown waiting, with the marching dashed blue border.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-node\"><span class=\"ds-node-march\" aria-hidden=\"true\"></span><div class=\"ds-node-row\"><span class=\"ds-node-chip\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg></span><div class=\"ds-node-body\"><div class=\"ds-node-head\"><span class=\"ds-node-type\">Approval</span><span class=\"ds-node-state\"><svg width=\"18\" height=\"10\" viewBox=\"0 0 18 10\" aria-hidden=\"true\"><line x1=\"1\" y1=\"5\" x2=\"17\" y2=\"5\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-dasharray=\"3.5 2.5\"/></svg>waiting</span></div><div class=\"ds-node-name\">Manager approval</div></div></div><div class=\"ds-node-summary\">Marcus Manager</div><div class=\"ds-node-branches\"><span>Approved</span><span>Rejected</span></div></div></div>",
+      "css": ":host{--color-blue:#0064ff;--color-blue-deep:#0051cb;--color-ink:#232324;--color-ink-2:#55565a;--color-ink-3:#6e6e73;--color-mute:#999999;--color-rule:#e6e6e6;--color-rule-strong:#cfcfd4;--color-paper:#fafafa;--color-grid:#c9deff;--color-wash:#e4efff;--color-sheet:#f2f7ff;--color-go:#1b7a4b;--color-stop:#c42b3d;}.ds-sheet{padding:24px;background-color:var(--color-sheet);background-image:linear-gradient(var(--color-wash) 1px,transparent 1px),linear-gradient(90deg,var(--color-wash) 1px,transparent 1px);background-size:24px 24px;font-family:'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, sans-serif;}.ds-node{position:relative;width:240px;background:#fff;border:1px solid transparent;}.ds-node-march{position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(90deg,var(--color-blue) 50%,transparent 0) repeat-x top/8px 2px,linear-gradient(90deg,var(--color-blue) 50%,transparent 0) repeat-x bottom/8px 2px,linear-gradient(0deg,var(--color-blue) 50%,transparent 0) repeat-y left/2px 8px,linear-gradient(0deg,var(--color-blue) 50%,transparent 0) repeat-y right/2px 8px;animation:ds-march 900ms linear infinite;}@keyframes ds-march{to{background-position:16px 0,-16px 100%,0 -16px,100% 16px;}}@media (prefers-reduced-motion:reduce){.ds-node-march{animation:none;}}.ds-node-row{display:flex;}.ds-node-chip{display:grid;place-items:center;width:48px;flex-shrink:0;background:var(--color-wash);color:var(--color-blue-deep);}.ds-node-body{flex:1;min-width:0;padding:8px 12px;}.ds-node-head{display:flex;justify-content:space-between;align-items:center;gap:8px;}.ds-node-type{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--color-blue-deep);}.ds-node-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--color-blue);}.ds-node-name{font-size:14px;font-weight:500;line-height:1.375;color:var(--color-ink);}.ds-node-summary{border-top:1px solid var(--color-rule);padding:6px 12px;font-size:12px;color:var(--color-ink-2);}.ds-node-branches{display:flex;justify-content:space-between;border-top:1px solid var(--color-rule);padding:4px 12px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--color-blue-deep);}"
+    },
+    {
+      "name": "Title Block",
+      "kind": "card",
+      "refersTo": "title-block",
+      "description": "The drawing's identity block, bottom-right of the sheet: title row over a 3-column key/value grid.",
+      "html": "<div class=\"ds-tb\"><div class=\"ds-tb-head\"><span class=\"ds-tb-title\">it procurement</span><span class=\"ds-tb-code\">WF-005</span></div><dl class=\"ds-tb-grid\"><div><dt>Rev</dt><dd>3</dd></div><div><dt>Drawn by</dt><dd>Alice Admin</dd></div><div><dt>Date</dt><dd>17-Dec-2026</dd></div><div><dt>Valid</dt><dd class=\"ok\">Yes</dd></div><div><dt>Steps</dt><dd>17</dd></div><div><dt>Runs on rev</dt><dd class=\"blue\">7</dd></div></dl></div>",
+      "css": ":host{--color-blue:#0064ff;--color-blue-deep:#0051cb;--color-ink:#232324;--color-ink-2:#55565a;--color-ink-3:#6e6e73;--color-mute:#999999;--color-rule:#e6e6e6;--color-rule-strong:#cfcfd4;--color-paper:#fafafa;--color-grid:#c9deff;--color-wash:#e4efff;--color-sheet:#f2f7ff;--color-go:#1b7a4b;--color-stop:#c42b3d;}.ds-tb{width:408px;background:#fff;border:1px solid var(--color-ink);color:var(--color-ink);box-shadow:0 14px 30px -22px rgba(0,22,48,0.55);font-family:'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, sans-serif;}.ds-tb-head{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--color-ink);}.ds-tb-title{flex:1;font-family:Poppins, 'Google Sans Flex', ui-sans-serif, system-ui, sans-serif;font-size:16px;font-weight:500;text-transform:lowercase;color:#000;}.ds-tb-code{font-size:11px;font-weight:500;letter-spacing:0.06em;color:var(--color-ink-2);font-variant-numeric:tabular-nums;}.ds-tb-grid{display:grid;grid-template-columns:repeat(3,1fr);margin:0;}.ds-tb-grid div{padding:6px 12px;border-right:1px solid var(--color-rule);border-bottom:1px solid var(--color-rule);min-width:0;}.ds-tb-grid div:nth-child(3n){border-right:0;}.ds-tb-grid div:nth-last-child(-n+3){border-bottom:0;}.ds-tb-grid dt{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--color-ink-3);}.ds-tb-grid dd{margin:0;font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;}.ds-tb-grid dd.ok{color:var(--color-go);}.ds-tb-grid dd.blue{color:var(--color-blue);}"
+    },
+    {
+      "name": "Hairline Table",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Dense one-size table ranked by weight and case: ink-ruled uppercase heads, 44px hairline rows.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Run</th><th>Workflow</th><th>Status</th><th class=\"r\">Duration</th></tr></thead><tbody><tr><td><a href=\"#\">#21</a></td><td><b>it procurement</b> <span class=\"rev\">REV 3</span></td><td><span class=\"st\"><svg width=\"18\" height=\"10\" viewBox=\"0 0 18 10\" aria-hidden=\"true\"><line x1=\"1\" y1=\"5\" x2=\"17\" y2=\"5\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-dasharray=\"3.5 2.5\"/></svg>waiting</span></td><td class=\"r\">4 min</td></tr><tr><td><a href=\"#\">#20</a></td><td><b>access request</b> <span class=\"rev\">REV 1</span></td><td><span class=\"st done\"><svg width=\"18\" height=\"10\" viewBox=\"0 0 18 10\" aria-hidden=\"true\"><line x1=\"1\" y1=\"5\" x2=\"17\" y2=\"5\" stroke=\"currentColor\" stroke-width=\"2.5\"/></svg>completed</span></td><td class=\"r\">1.2 s</td></tr></tbody></table>",
+      "css": ":host{--color-blue:#0064ff;--color-blue-deep:#0051cb;--color-ink:#232324;--color-ink-2:#55565a;--color-ink-3:#6e6e73;--color-mute:#999999;--color-rule:#e6e6e6;--color-rule-strong:#cfcfd4;--color-paper:#fafafa;--color-grid:#c9deff;--color-wash:#e4efff;--color-sheet:#f2f7ff;--color-go:#1b7a4b;--color-stop:#c42b3d;}.ds-table{width:520px;border-collapse:collapse;font-family:'Google Sans Flex', 'Google Sans', ui-sans-serif, system-ui, sans-serif;font-size:13px;color:var(--color-ink-2);}.ds-table th{text-align:left;padding:0 16px 8px 0;border-bottom:1px solid var(--color-ink);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-ink-2);}.ds-table td{height:44px;padding-right:16px;border-bottom:1px solid var(--color-rule);font-variant-numeric:tabular-nums;}.ds-table tbody tr{transition:background-color 100ms;}.ds-table tbody tr:hover{background:var(--color-sheet);}.ds-table .r{text-align:right;padding-right:0;}.ds-table a{color:var(--color-blue);font-weight:500;text-decoration:none;}.ds-table a:hover{text-decoration:underline;text-underline-offset:4px;}.ds-table b{font-weight:500;color:var(--color-ink);}.ds-table .rev{margin-left:8px;font-size:11px;font-weight:500;letter-spacing:0.06em;color:var(--color-ink-3);}.ds-table .st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--color-blue);}.ds-table .st.done{color:var(--color-ink);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Drawing Set",
+    "overview": "Every workflow is a drafted sheet. The canvas is an engineering drawing laid on the Searce modular construction grid: pale blue sheet, blue grid lines, black-inked step cells joined by orthogonal drafted lines, and a title block in the bottom-right corner that carries the sheet's identity (revision, author, date, validity, runs on this revision). A run is not a separate dashboard; it is inked over the identical drawing, so the path taken lights up in Searce Blue while everything off it falls back to hairline.\n\nThe world is dense, square and ruled. Surfaces are white, separated by 1px rules rather than fills or shadows; controls are near-square (2px); headings are Poppins set in lowercase, everything else Google Sans Flex, with uppercase tracked text reserved for actions, table heads and drawing annotations. A black brand rail anchors the left edge with the ring mark. Colour is spent sparingly: blue means action, selection or the live path, and state is drawn in line form so it reads without colour at all.\n\nThe system deliberately refuses the workflow-builder category default: no grey sidebar, no dotted canvas, no rounded drop-shadow node cards, no indigo accent.",
+    "keyCharacteristics": [
+      "Black 84px rail, white work surfaces, the canvas on a #f2f7ff sheet with a 24px / 96px construction grid.",
+      "Square everything: 2px controls, 0px cells, panels and dialogs; 1px rules for structure.",
+      "Poppins lowercase for titles; Google Sans Flex for UI; uppercase tracked buttons.",
+      "State in line form: solid, dashed, double, struck, with colour as a second channel.",
+      "Revisions are first-class: REV chips, the title block and its revision table are the version control."
+    ],
+    "rules": [
+      {
+        "name": "The One Action Colour Rule",
+        "body": "Blue is the only action colour. The go-ahead \"success\" action (Run, Approve) is styled exactly like primary; green never fills a button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Grounds-Only Rule",
+        "body": "Secondary blues (B9-B11) are grounds and grid; B4 and B2 are small ink. None of them becomes a button fill or an accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lowercase Title Rule",
+        "body": "Every Poppins title is set lowercase, including product and workflow names (\"it procurement\"). Body copy stays sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Uppercase Is Annotation Rule",
+        "body": "Uppercase tracked text is for actions, table heads and the drawing's own annotations. It is never a decorative tag stacked above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Run ids, revisions, counts, dates and durations use tabular numerals; dates are DD-Mmm-YYYY.",
+        "section": "typography"
+      },
+      {
+        "name": "The Grid Is Armature Rule",
+        "body": "Positions on the sheet are whole grid units. Lines that skip rows run in gutters beside the step column, never under a step.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Nothing that lives on the page or on the drawing carries a shadow. Only overlays (title block, menu, dialog) and the transient path highlight lift.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep Searce Blue (#0064ff) the single action colour; style go-ahead actions (Run, Approve) exactly like primary.",
+      "**Do** draw state in line form first (solid, dashed, double, struck) and use colour as the second channel.",
+      "**Do** set every Poppins title in lowercase and every button label in uppercase tracked Google Sans Flex.",
+      "**Do** keep controls at a 2px corner and cells, panels and dialogs fully square, with 1px rules for structure.",
+      "**Do** place steps on whole 24px grid units and route skipping lines through gutters, never under a step.",
+      "**Do** use tabular figures for ids, revisions, counts and durations, and DD-Mmm-YYYY for dates.",
+      "**Do** keep secondary blues to grounds (sheet, grid, wash) and small ink (B4, B2).",
+      "**Do** honour reduced motion: no ink-in, a static dashed border, 0ms transitions."
+    ],
+    "donts": [
+      "**Don't** use rounded cards, drop-shadowed node cards, a dotted canvas, a grey sidebar or an indigo accent.",
+      "**Don't** put a shadow on anything that lives on the page or the sheet; only overlays lift.",
+      "**Don't** fill a button with green, red, or any secondary blue.",
+      "**Don't** stack an uppercase tag or eyebrow above a heading as decoration.",
+      "**Don't** use light grey (#999999) for body text; it is for inactive rail labels and icons only.",
+      "**Don't** redraw or present the stand-in ring mark as the official Searce logo."
+    ]
+  }
+}
