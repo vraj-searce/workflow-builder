@@ -1,0 +1,16 @@
+name: Keep Render Alive
+
+on:
+  schedule:
+    - cron: '*/14 * * * *'  # Every 14 minutes — Render spins down after 15 min idle
+  workflow_dispatch:          # Allow manual trigger
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render API health endpoint
+        run: |
+          curl -sf https://workflow-builder-api-3obx.onrender.com/api/health \
+            && echo "OK — Render is awake" \
+            || echo "Render returned non-200 (may be waking up)"
