@@ -10,43 +10,49 @@ inside the API process. The seams where real pieces go are explicit, and they ar
 ## Run it
 
 ```bash
-docker compose up --build
+./demo.sh          # start Docker if needed, build, load the demo data, open the browser
+./demo.sh reset    # back to the demo starting point (wipes local data)
+./demo.sh stop     # stop the containers
 ```
 
-Open http://localhost:5173. API docs: http://localhost:5173/docs.
+Open http://localhost:5173. API docs: http://localhost:5173/docs. The full presenter walkthrough is in
+[DEMO.md](DEMO.md).
 
-On startup the backend runs the Alembic migrations and seeds demo users, mock reference data, and the two
-prototype workflows. The seed does nothing if users already exist. To reset everything to the demo state:
+Without the script: `docker compose up --build`. On startup the backend runs the Alembic migrations.
+On an empty database it seeds the demo users, the mock reference data, the four example workflows
+and a week of ticket history. On a database that already has data, it only adds any example workflow
+that is missing. `docker compose exec backend python -m app.seed --reset` wipes the data and reloads
+it.
 
-```bash
-docker compose exec backend python -m app.seed --reset
-```
-
-### Demo users (switch in the top-right corner)
+### Demo users (switch with the avatar at the bottom-left)
 
 | User | Role | Notes |
 |---|---|---|
-| Alice Admin | admin | Builds workflows; can act on any task |
+| Alice Admin | admin | Builds workflows; sees every run and the mock systems; can act on any task |
 | Marcus Manager | approver | Manager of Riya and Hannah |
 | Fiona Finance | approver | Finance sign-off above $10,000 |
 | Hannah HR | requester | Starts onboarding |
-| Riya Requester | requester | Starts procurement requests |
+| Riya Requester | requester | Raises tickets |
 
-### A 3-minute demo
+Admins get the builder: *Flows*, *Runs*, *Tasks* and *Systems*. Everyone else gets a ticket portal
+(*Tickets*, *New*, *Tasks*). Requesters only see their own tickets.
 
-1. As **Riya**, open *Workflows* → *IT Procurement* → *Run*. Click *Fill example data*, set the amount to
-   12000, and start the run. The run pauses at *Manager approval*.
-2. Switch to **Marcus** → *My tasks* → Approve. Switch to **Fiona** → Approve (the amount is over $10k).
-3. Open the run: every step shows its input, output, status and timing, and the path taken is highlighted
-   on the graph. *Mock systems* shows the SAP PR and PO, the committed budget on CC-1000, the Zoho vendor
-   and PO, and the email to Riya.
-4. As **Hannah**, run *Employee Onboarding* with the example data. Marcus gets an equipment form, then the
-   IT Procurement **sub-workflow** asks him for approval, then onboarding asks him to confirm. A 15-second
-   Delay follows, and then the welcome email is sent.
+### Example workflows
 
-Try cost center CC-4000 to see the "insufficient budget" branch. Run as Alice (who has no manager) to see
-how a failed step is reported. Onboarding the same work email twice fails at the SAP step, because the
-mock rejects duplicate employees.
+- **IT Procurement**: manager approval from $1,000, finance from $10,000, then an SAP budget check,
+  PR and PO, and a Zoho vendor and PO sync.
+- **Employee Onboarding**: creates the SAP employee and the Zoho user, runs an equipment form, and
+  calls IT Procurement as a **sub-workflow**.
+- **Access Request**: manager approval, then extra IT-security sign-off for admin access, then a
+  Zoho user is provisioned.
+- **IT Ticket Resolution**: critical tickets page on-call; IT support resolves the ticket; the
+  requester confirms the fix or it escalates.
+
+Edge cases worth trying:
+
+- **Cost centre CC-4000** only has $900 left, so it takes the "insufficient budget" branch.
+- **Onboarding the same work email twice** fails at the SAP step, because the mock rejects
+  duplicate employees.
 
 ## Architecture
 
@@ -58,7 +64,7 @@ backend/   FastAPI + SQLAlchemy 2 + Alembic + PostgreSQL
   app/engine/      engine.py (run loop), nodes.py (node handlers), validation.py, expressions.py, graph.py
   app/connectors/  base.py (contract + @action), sap/, zoho/, mock_store.py
   app/api/         workflows, runs + tasks, users / connectors / mock-data
-  app/seed.py      demo data; app/seed_data.py holds the two workflow definitions
+  app/seed.py      demo data and ticket history; seed_data.py and seed_workflows/*.json hold the four workflows
 ```
 
 **Workflow definitions** are the JSON the canvas edits, in React Flow's shape:
@@ -182,7 +188,7 @@ npm run build                                      # type-check and production b
 
 The tests cover branching, approval pause and resume (including assignee permissions and double
 completion), delays, connector failures, cancellation, version pinning, both seeded workflows end to end
-(onboarding includes its sub-workflow), graph validation, the connector contract, and the main API paths.
+(onboarding includes its sub-workflow), graph validation, the connector contract, the demo seed, and the main API paths.
 
 ## Known limitations
 

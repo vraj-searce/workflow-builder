@@ -5,8 +5,8 @@ import { api, useApi } from '../api'
 import { NODE_TYPES } from '../canvas/registry'
 import { TaskAction } from '../components/TaskAction'
 import { TicketChip } from '../components/TicketBits'
-import { Avatar, Button, duration, ErrorNote, fmtClock, fmtDate, humanize, SectionTitle, StateGlyph } from '../components/ui'
-import { ago, outcomeLabel, PEOPLE_STEPS, showValue, taskForStep, ticketNo, ticketState, ticketSubject } from '../lib/tickets'
+import { Avatar, Button, ErrorNote, fmtClock, fmtDate, humanize, SectionTitle, StateGlyph } from '../components/ui'
+import { ago, outcomeLabel, PEOPLE_STEPS, showValue, taskForStep, ticketNo, ticketDuration, ticketState, ticketSubject } from '../lib/tickets'
 import type { RunDetail, Step, Task } from '../types'
 import { useUser } from '../user'
 
@@ -96,7 +96,7 @@ function TicketDetail({ runId }: { runId: number }) {
           <StatusPanel run={run} pending={pending} assignee={assignee} />
 
           <section>
-            <SectionTitle aside={`${run.steps.length} step${run.steps.length === 1 ? '' : 's'} so far`}>Progress</SectionTitle>
+            <SectionTitle aside={`${run.steps.length} step${run.steps.length === 1 ? '' : 's'}${run.finished_at ? '' : ' so far'}`}>Progress</SectionTitle>
             <Timeline run={run} pending={pending} assignee={assignee} nameOf={nameOf} />
           </section>
 
@@ -124,7 +124,7 @@ function TicketDetail({ runId }: { runId: number }) {
               <Row k="Requested by" v={run.started_by ? <span className="inline-flex items-center gap-2"><Avatar name={run.started_by.name} size={22} />{run.started_by.name}</span> : 'System'} />
               <Row k="Opened" v={<span className="tabular">{fmtDate(run.started_at)} {fmtClock(run.started_at).slice(0, 5)}</span>} />
               {run.finished_at && <Row k={state === 'closed' ? 'Closed' : 'Ended'} v={<span className="tabular">{fmtDate(run.finished_at)} {fmtClock(run.finished_at).slice(0, 5)}</span>} />}
-              <Row k={run.finished_at ? 'Took' : 'Open for'} v={<span className="tabular">{duration(run.started_at, run.finished_at)}</span>} />
+              <Row k={run.finished_at ? 'Took' : 'Open for'} v={<span className="tabular">{ticketDuration(run.started_at, run.finished_at)}</span>} />
               {outcomeLabel(run) && <Row k="Outcome" v={<span className="font-medium capitalize">{outcomeLabel(run)}</span>} />}
             </dl>
           </section>
@@ -177,7 +177,7 @@ function StatusPanel({ run, pending, assignee }: { run: RunDetail; pending: Task
     sub = <>{run.current_step ? <>{run.current_step}. </> : null}{t ? `Since ${fmtClock(t.created_at).slice(0, 5)}, ${ago(t.created_at)}.` : 'The system is working on it. This page refreshes on its own.'}</>
   } else if (state === 'closed') {
     head = `Closed: ${outcomeLabel(run) ?? 'done'}`
-    sub = <>Settled {fmtDate(run.finished_at)} after {duration(run.started_at, run.finished_at)}.</>
+    sub = <>Settled {fmtDate(run.finished_at)} after {ticketDuration(run.started_at, run.finished_at)}.</>
   } else if (state === 'cancelled') {
     head = 'Withdrawn'
     sub = <>The request was withdrawn on {fmtDate(run.finished_at)} and will not be processed.</>

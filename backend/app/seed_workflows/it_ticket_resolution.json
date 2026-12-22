@@ -1,0 +1,273 @@
+{
+  "name": "IT Ticket Resolution",
+  "description": "Employee raises an IT ticket. Critical tickets page the on-call team; IT support resolves it, and the requester confirms the fix or the ticket is escalated to the IT manager.",
+  "definition": {
+    "nodes": [
+      {
+        "id": "start",
+        "data": {
+          "label": "Raise IT ticket",
+          "config": {
+            "fields": [
+              {
+                "name": "subject",
+                "type": "text",
+                "label": "Subject",
+                "required": true
+              },
+              {
+                "name": "category",
+                "type": "select",
+                "label": "Category",
+                "options": [
+                  "Hardware",
+                  "Software",
+                  "Access",
+                  "Network",
+                  "Other"
+                ],
+                "required": true
+              },
+              {
+                "name": "priority",
+                "type": "select",
+                "label": "Priority",
+                "options": [
+                  "low",
+                  "medium",
+                  "high",
+                  "critical"
+                ],
+                "required": true
+              },
+              {
+                "name": "description",
+                "type": "textarea",
+                "label": "Description"
+              }
+            ],
+            "trigger_type": "form"
+          }
+        },
+        "type": "trigger",
+        "position": {
+          "x": 216,
+          "y": 0
+        }
+      },
+      {
+        "id": "end",
+        "data": {
+          "label": "Resolved",
+          "config": {
+            "outcome": "resolved"
+          }
+        },
+        "type": "end",
+        "position": {
+          "x": 576,
+          "y": 744
+        }
+      },
+      {
+        "id": "condition_1",
+        "data": {
+          "label": "Critical priority?",
+          "config": {
+            "match": "all",
+            "rules": [
+              {
+                "op": "eq",
+                "left": "{{ input.priority }}",
+                "right": "critical"
+              }
+            ]
+          }
+        },
+        "type": "condition",
+        "position": {
+          "x": 216,
+          "y": 96
+        }
+      },
+      {
+        "id": "notification_1",
+        "data": {
+          "label": "Page IT on-call",
+          "config": {
+            "to": "alice.admin@acme.example, marcus.manager@acme.example",
+            "body": "Critical ticket raised by {{ initiator.name }} ({{ initiator.email }}).\n\n{{ input.description || 'No description' }}\n\nRun #{{ run.id }}",
+            "subject": "[P1] {{ input.category }}: {{ input.subject }}"
+          }
+        },
+        "type": "notification",
+        "position": {
+          "x": 0,
+          "y": 264
+        }
+      },
+      {
+        "id": "form_input_1",
+        "data": {
+          "label": "IT support: resolve ticket",
+          "config": {
+            "title": "Resolve: {{ input.subject }} ({{ input.priority }})",
+            "fields": [
+              {
+                "name": "resolution",
+                "type": "textarea",
+                "label": "Resolution",
+                "required": true
+              },
+              {
+                "name": "root_cause",
+                "type": "select",
+                "label": "Root cause",
+                "options": [
+                  "User error",
+                  "Hardware fault",
+                  "Software bug",
+                  "Configuration",
+                  "Other"
+                ],
+                "required": true
+              },
+              {
+                "name": "minutes_spent",
+                "type": "number",
+                "label": "Minutes spent"
+              }
+            ],
+            "instructions": "{{ initiator.name }} reported a {{ input.category }} issue.\n{{ input.description || 'No description' }}\nDocument the fix below; the requester will be asked to confirm it.",
+            "assignee_role": "admin",
+            "assignee_type": "role"
+          }
+        },
+        "type": "form_input",
+        "position": {
+          "x": 312,
+          "y": 432
+        }
+      },
+      {
+        "id": "approval_1",
+        "data": {
+          "label": "Requester confirms fix",
+          "config": {
+            "title": "Is your ticket fixed? {{ input.subject }}",
+            "instructions": "IT support ({{ nodes.form_input_1.submitted_by }}) resolved your ticket.\nRoot cause: {{ nodes.form_input_1.root_cause }}\nResolution: {{ nodes.form_input_1.resolution }}\n\nApprove to close the ticket, reject to escalate it to the IT manager.",
+            "assignee_type": "expression",
+            "assignee_expression": "{{ initiator.email }}"
+          }
+        },
+        "type": "approval",
+        "position": {
+          "x": 312,
+          "y": 600
+        }
+      },
+      {
+        "id": "notification_2",
+        "data": {
+          "label": "Notify: ticket closed",
+          "config": {
+            "to": "{{ initiator.email }}",
+            "body": "Hi {{ initiator.name }},\n\nYour {{ input.priority }} {{ input.category }} ticket is closed.\nRoot cause: {{ nodes.form_input_1.root_cause }}\nResolution: {{ nodes.form_input_1.resolution }}\nTime spent: {{ nodes.form_input_1.minutes_spent || 'n/a' }} min",
+            "subject": "Closed: {{ input.subject }}"
+          }
+        },
+        "type": "notification",
+        "position": {
+          "x": 216,
+          "y": 792
+        }
+      },
+      {
+        "id": "notification_3",
+        "data": {
+          "label": "Notify: escalated to IT manager",
+          "config": {
+            "to": "marcus.manager@acme.example, {{ initiator.email }}",
+            "body": "{{ initiator.name }} rejected the fix for their {{ input.priority }} {{ input.category }} ticket.\nRequester comment: {{ nodes.approval_1.comment || 'no comment' }}\nAttempted resolution: {{ nodes.form_input_1.resolution }}",
+            "subject": "Escalated: {{ input.subject }}"
+          }
+        },
+        "type": "notification",
+        "position": {
+          "x": 768,
+          "y": 192
+        }
+      },
+      {
+        "id": "end_2",
+        "data": {
+          "label": "Escalated",
+          "config": {
+            "outcome": "escalated"
+          }
+        },
+        "type": "end",
+        "position": {
+          "x": 768,
+          "y": 360
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-start-out-condition_1",
+        "source": "start",
+        "target": "condition_1",
+        "sourceHandle": null
+      },
+      {
+        "id": "e-condition_1-true-notification_1",
+        "source": "condition_1",
+        "target": "notification_1",
+        "sourceHandle": "true"
+      },
+      {
+        "id": "e-condition_1-false-form_input_1",
+        "source": "condition_1",
+        "target": "form_input_1",
+        "sourceHandle": "false"
+      },
+      {
+        "id": "e-notification_1-out-form_input_1",
+        "source": "notification_1",
+        "target": "form_input_1",
+        "sourceHandle": null
+      },
+      {
+        "id": "e-form_input_1-out-approval_1",
+        "source": "form_input_1",
+        "target": "approval_1",
+        "sourceHandle": null
+      },
+      {
+        "id": "e-approval_1-approved-notification_2",
+        "source": "approval_1",
+        "target": "notification_2",
+        "sourceHandle": "approved"
+      },
+      {
+        "id": "e-approval_1-rejected-notification_3",
+        "source": "approval_1",
+        "target": "notification_3",
+        "sourceHandle": "rejected"
+      },
+      {
+        "id": "e-notification_2-out-end",
+        "source": "notification_2",
+        "target": "end",
+        "sourceHandle": null
+      },
+      {
+        "id": "e-notification_3-out-end_2",
+        "source": "notification_3",
+        "target": "end_2",
+        "sourceHandle": null
+      }
+    ]
+  }
+}

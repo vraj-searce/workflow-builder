@@ -40,7 +40,7 @@ export function TaskAction({ task, onDone }: { task: Task; onDone: () => void })
   }
   return (
     <div className="space-y-2.5">
-      <textarea className={inputCls} rows={2} aria-label="Comment" placeholder="Comment (optional, shared with the requester)" value={comment} onChange={(e) => setComment(e.target.value)} />
+      <textarea className={inputCls} rows={2} aria-label="Comment" placeholder="Comment (optional, shown on the ticket)" value={comment} onChange={(e) => setComment(e.target.value)} />
       <ErrorNote>{error}</ErrorNote>
       <div className="flex gap-2">
         <Button variant="success" disabled={busy} onClick={() => submit({ decision: 'approved', comment })}><Check size={14} strokeWidth={2.5} /> Approve</Button>

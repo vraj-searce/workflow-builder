@@ -1,0 +1,269 @@
+{
+  "name": "Access Request",
+  "description": "Request access to a business system. Manager approval, extra IT security sign-off for admin access, then the user is provisioned in Zoho.",
+  "definition": {
+    "nodes": [
+      {
+        "id": "start",
+        "data": {
+          "label": "Access request form",
+          "config": {
+            "fields": [
+              {
+                "name": "employee_email",
+                "type": "text",
+                "label": "Employee email",
+                "required": true
+              },
+              {
+                "name": "first_name",
+                "type": "text",
+                "label": "First name",
+                "required": true
+              },
+              {
+                "name": "last_name",
+                "type": "text",
+                "label": "Last name",
+                "required": true
+              },
+              {
+                "name": "system",
+                "type": "select",
+                "label": "System",
+                "options": [
+                  "Zoho CRM",
+                  "Zoho Books",
+                  "SAP S/4HANA",
+                  "GitHub",
+                  "VPN"
+                ],
+                "required": true
+              },
+              {
+                "name": "access_level",
+                "type": "select",
+                "label": "Access level",
+                "options": [
+                  "read",
+                  "write",
+                  "admin"
+                ],
+                "required": true
+              },
+              {
+                "name": "justification",
+                "type": "textarea",
+                "label": "Justification"
+              }
+            ],
+            "trigger_type": "form"
+          }
+        },
+        "type": "trigger",
+        "position": {
+          "x": 216,
+          "y": 0
+        }
+      },
+      {
+        "id": "end",
+        "data": {
+          "label": "Access granted",
+          "config": {
+            "outcome": "granted"
+          }
+        },
+        "type": "end",
+        "position": {
+          "x": 552,
+          "y": 768
+        }
+      },
+      {
+        "id": "condition_1",
+        "data": {
+          "label": "Admin access?",
+          "config": {
+            "match": "all",
+            "rules": [
+              {
+                "op": "eq",
+                "left": "{{ input.access_level }}",
+                "right": "admin"
+              }
+            ]
+          }
+        },
+        "type": "condition",
+        "position": {
+          "x": 216,
+          "y": 288
+        }
+      },
+      {
+        "id": "approval_1",
+        "data": {
+          "label": "IT security approval",
+          "config": {
+            "title": "Security review: admin access to {{ input.system }} for {{ input.employee_email }}",
+            "instructions": "Admin access needs IT security sign-off. Manager {{ nodes.approval_2.decided_by }} approved.\nJustification: {{ input.justification || 'none given' }}",
+            "assignee_role": "admin",
+            "assignee_type": "role"
+          }
+        },
+        "type": "approval",
+        "position": {
+          "x": 0,
+          "y": 456
+        }
+      },
+      {
+        "id": "connector_action_1",
+        "data": {
+          "label": "Zoho: provision user",
+          "config": {
+            "action": "create_user",
+            "inputs": {
+              "role": "{{ input.system }}:{{ input.access_level }}",
+              "email": "{{ input.employee_email }}",
+              "last_name": "{{ input.last_name }}",
+              "department": "{{ initiator.department }}",
+              "first_name": "{{ input.first_name }}"
+            },
+            "connector": "zoho"
+          }
+        },
+        "type": "connector_action",
+        "position": {
+          "x": 216,
+          "y": 624
+        }
+      },
+      {
+        "id": "notification_1",
+        "data": {
+          "label": "Notify: access granted",
+          "config": {
+            "to": "{{ input.employee_email }}, {{ initiator.email }}",
+            "body": "Hi {{ input.first_name }},\n\nYou now have {{ input.access_level }} access to {{ input.system }}.\nZoho user ID: {{ nodes.connector_action_1.zuid }} (status: {{ nodes.connector_action_1.status }}).\nRequested by {{ initiator.name }}.",
+            "subject": "Access granted: {{ input.system }} ({{ input.access_level }})"
+          }
+        },
+        "type": "notification",
+        "position": {
+          "x": 216,
+          "y": 792
+        }
+      },
+      {
+        "id": "notification_2",
+        "data": {
+          "label": "Notify: access denied",
+          "config": {
+            "to": "{{ initiator.email }}",
+            "body": "Hi {{ initiator.name }},\n\nThe request for {{ input.access_level }} access to {{ input.system }} was not approved.\nManager: {{ nodes.approval_2.decision }} ({{ nodes.approval_2.comment || 'no comment' }})\nSecurity: {{ nodes.approval_1.decision || 'n/a' }} ({{ nodes.approval_1.comment || 'no comment' }})",
+            "subject": "Access request denied: {{ input.system }} for {{ input.employee_email }}"
+          }
+        },
+        "type": "notification",
+        "position": {
+          "x": 744,
+          "y": 288
+        }
+      },
+      {
+        "id": "approval_2",
+        "data": {
+          "label": "Manager approval",
+          "config": {
+            "title": "Approve {{ input.access_level }} access to {{ input.system }} for {{ input.first_name }} {{ input.last_name }}",
+            "instructions": "{{ initiator.name }} requests {{ input.access_level }} access to {{ input.system }} for {{ input.employee_email }}.\nJustification: {{ input.justification || 'none given' }}",
+            "assignee_type": "initiator_manager"
+          }
+        },
+        "type": "approval",
+        "position": {
+          "x": 216,
+          "y": 96
+        }
+      },
+      {
+        "id": "end_2",
+        "data": {
+          "label": "Access denied",
+          "config": {
+            "outcome": "denied"
+          }
+        },
+        "type": "end",
+        "position": {
+          "x": 744,
+          "y": 456
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-start-out-approval_2",
+        "source": "start",
+        "target": "approval_2",
+        "sourceHandle": null
+      },
+      {
+        "id": "e-approval_2-approved-condition_1",
+        "source": "approval_2",
+        "target": "condition_1",
+        "sourceHandle": "approved"
+      },
+      {
+        "id": "e-approval_2-rejected-notification_2",
+        "source": "approval_2",
+        "target": "notification_2",
+        "sourceHandle": "rejected"
+      },
+      {
+        "id": "e-condition_1-true-approval_1",
+        "source": "condition_1",
+        "target": "approval_1",
+        "sourceHandle": "true"
+      },
+      {
+        "id": "e-condition_1-false-connector_action_1",
+        "source": "condition_1",
+        "target": "connector_action_1",
+        "sourceHandle": "false"
+      },
+      {
+        "id": "e-approval_1-approved-connector_action_1",
+        "source": "approval_1",
+        "target": "connector_action_1",
+        "sourceHandle": "approved"
+      },
+      {
+        "id": "e-approval_1-rejected-notification_2",
+        "source": "approval_1",
+        "target": "notification_2",
+        "sourceHandle": "rejected"
+      },
+      {
+        "id": "e-connector_action_1-out-notification_1",
+        "source": "connector_action_1",
+        "target": "notification_1",
+        "sourceHandle": null
+      },
+      {
+        "id": "e-notification_1-out-end",
+        "source": "notification_1",
+        "target": "end",
+        "sourceHandle": null
+      },
+      {
+        "id": "e-notification_2-out-end_2",
+        "source": "notification_2",
+        "target": "end_2",
+        "sourceHandle": null
+      }
+    ]
+  }
+}

@@ -37,6 +37,8 @@ const router = createBrowserRouter([
       { path: '/runs', element: <AdminOnly><Runs /></AdminOnly> },
       { path: '/runs/:id', element: <AdminOnly><RunDetail /></AdminOnly> },
       { path: '/mock', element: <AdminOnly><MockData /></AdminOnly> },
+      // A mistyped address lands on the home page rather than the router's developer error screen.
+      { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
 ])

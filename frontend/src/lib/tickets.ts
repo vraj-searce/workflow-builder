@@ -57,6 +57,16 @@ export function showValue(v: unknown): string {
   return typeof v === 'object' ? JSON.stringify(v) : String(v)
 }
 
+/** How long a ticket took or has been open, in the words a requester uses ("under a minute", "20 h"). */
+export function ticketDuration(start: string, end: string | null, now = Date.now()) {
+  const s = Math.max(0, ((end ? new Date(end).getTime() : now) - new Date(start).getTime()) / 1000)
+  if (s < 60) return 'under a minute'
+  if (s < 3600) return `${Math.floor(s / 60)} min`
+  if (s < 86400) return `${Math.floor(s / 3600)} h`
+  const d = Math.floor(s / 86400)
+  return `${d} day${d === 1 ? '' : 's'}`
+}
+
 /** "12 min ago", "3 h ago", "2 d ago": for a ticket's age at a glance, with the exact date next to it. */
 export function ago(iso: string, now = Date.now()) {
   const s = Math.max(0, (now - new Date(iso).getTime()) / 1000)

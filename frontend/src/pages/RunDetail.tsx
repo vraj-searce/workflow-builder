@@ -189,7 +189,8 @@ function RunGraph({ run, hovered }: { run: Run; hovered: string | null }) {
   }, [run, hovered])
 
   // Tall workflows become unreadable when fitted whole, so start at a readable zoom on the current node.
-  const focus = run.definition.nodes.find((n) => n.id === run.current_node_id)
+  // A completed run has nothing left to point at: show the whole drawing so the taken path reads end to end.
+  const focus = run.status === 'completed' ? undefined : run.definition.nodes.find((n) => n.id === run.current_node_id)
   const onInit = (rf: ReactFlowInstance<Node<NodeData>>) => {
     if (focus) rf.setCenter(focus.position.x + NODE_W / 2, focus.position.y + 100, { zoom: 1 })
     else rf.fitView({ padding: 0.15, maxZoom: 1 })
